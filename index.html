@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modern Snake Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <main class="game">
+
+        <!--==========================================
+            HEADER
+        ===========================================-->
+
+        <header class="game__header">
+
+            <h1 class="game__title">
+                🐍 Snake Game
+            </h1>
+
+            <div class="game__stats">
+
+                <div class="stat">
+
+                    <span class="stat__label">
+                        Score
+                    </span>
+
+                    <span class="stat__value" id="score">
+                        0
+                    </span>
+
+                    <p class="game__status">
+
+                        Status:
+                        <span id="game-status">
+
+                            Ready
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+                <div class="stat">
+
+                    <span class="stat__label">
+                        High Score
+                    </span>
+
+                    <span class="stat__value" id="high-score">
+                        0
+                    </span> 
+
+                </div>
+
+                <div class="stat">
+
+                    <span class="stat__label">
+
+                        Level
+
+                    </span>
+
+                    <span
+                        class="stat__value"
+                        id="level">
+
+                        1
+
+                    </span>
+
+                </div>
+
+                <div class="stat">
+
+                    <span class="stat__label">
+                        Time
+                    </span>
+
+                    <span
+                        class="stat__value"
+                        id="game-time">
+
+                        00:00
+
+                    </span>
+
+                </div>
+
+                <div class="stat">
+
+                <span class="stat__label">
+
+                    Best Level
+
+                </span>
+
+                <span
+                    class="stat__value"
+                    id="best-level">
+
+                    1
+
+                </span>
+
+            </div>
+
+
+            </div>
+
+        </header>
+
+
+        <!--==========================================
+            GAME AREA
+        ===========================================-->
+
+        <div class="board-wrapper">
+
+            <!--==========================================
+                GAME BOARD
+            ===========================================-->
+
+            <section
+                class="game__board"
+                id="game-board">
+            </section>
+
+            
+            <!--==========================================
+                LEVEL UP MESSAGE
+            ===========================================-->
+
+            <div
+                class="level-up"
+                id="level-up">
+
+                ⭐ LEVEL UP!
+
+            </div>
+
+            <!--==========================================
+                COUNTDOWN
+            ===========================================-->
+
+            <div
+                class="countdown"
+                id="countdown">
+
+                3
+
+            </div>
+
+            <!--==========================================
+                BOSS MODE
+            ===========================================-->
+
+            <div
+                class="boss-mode"
+                id="boss-mode">
+
+                <div>
+
+                    🔥 BOSS ROUND 🔥
+
+                </div>
+
+                <div id="boss-timer">
+
+                    10
+
+                </div>
+
+            </div>
+
+            <!--==========================================
+                PAUSE OVERLAY
+            ==========================================-->
+
+            <div class="pause-overlay" id="pause-overlay">
+
+                <h2>⏸ GAME PAUSED</h2>
+
+                <p>Press SPACE to Resume</p>
+
+            </div>
+
+        </div>
+
+        <!--==========================================
+            DIFFICULTY
+        ===========================================-->
+
+        <div class="game__difficulty">
+
+            <label for="difficulty-select">
+
+                Difficulty
+
+            </label>
+
+            <select id="difficulty-select">
+
+                <option value="250">
+
+                    Easy
+
+                </option>
+
+                <option value="180" selected>
+
+                    Medium
+
+                </option>
+
+                <option value="120">
+
+                    Hard
+
+                </option>
+
+            </select>
+
+        </div>
+
+       <!--==========================================
+            SETTINGS MODAL
+        ===========================================-->
+
+        <div
+            class="settings-modal"
+            id="settings-modal">
+
+            <div class="settings-box">
+
+                <h2>
+
+                    ⚙ Game Settings
+
+                </h2>
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="sound-toggle"
+                        checked>
+
+                    Sound
+
+                </label>
+
+                <br><br>
+
+                <label for="theme-select">
+
+                    Theme
+
+                </label>
+
+                <select id="theme-select">
+
+                    <option value="dark">
+
+                        🌙 Dark
+
+                    </option>
+
+                    <option value="neon">
+
+                        💚 Neon
+
+                    </option>
+
+                    <option value="retro">
+
+                        🕹 Retro
+
+                    </option>
+
+                </select>
+
+                <br><br>
+
+                <button id="close-settings">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!--==========================================
+            SHOP MODAL
+        ===========================================-->
+
+        <div
+            class="shop-modal"
+            id="shop-modal">
+
+            <div class="shop-box">
+
+                <h2>
+
+                    🛒 Game Shop
+
+                </h2>
+
+                <p>
+
+                    Coins :
+                    <strong id="shop-coins">
+
+                        0
+
+                    </strong>
+
+                </p>
+
+                <button id="buy-shield">
+
+                    🛡 Shield (20 Coins)
+
+                </button>
+
+                <button id="buy-speed">
+
+                    ⚡ Speed Boost (15 Coins)
+
+                </button>
+
+                <button id="buy-life">
+
+                    ❤️ Extra Life (50 Coins)
+
+                </button>
+
+                <button id="close-shop">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div> 
+
+        <!--==========================================
+            CONTROLS
+        ===========================================-->
+
+        <div class="game__controls">
+
+            <button id="start-btn">
+
+                ▶ Start Game
+
+            </button>
+
+            <button id="restart-btn">
+
+                🔄 Restart
+
+            </button>
+
+            <button id="settings-btn">
+
+                ⚙ Settings
+
+            </button>
+
+            <button id="shop-btn">
+
+                🛒 Shop
+
+            </button>
+
+        </div>
+        <!--==========================================
+            MOBILE CONTROLS
+        ===========================================-->
+
+        <div class="mobile-controls">
+
+            <button id="up-btn">
+
+                ⬆
+
+            </button>
+
+            <div class="mobile-row">
+
+                <button id="left-btn">
+
+                    ⬅
+
+                </button>
+
+                <button id="down-btn">
+
+                    ⬇
+
+                </button>
+
+                <button id="right-btn">
+
+                    ➡
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!--==========================================
+            STATISTICS
+        ===========================================-->
+
+        <div class="statistics">
+
+            <h2>
+
+                📊 Statistics
+
+            </h2>
+
+            <div class="statistics__grid">
+
+                <div class="stat-card">
+
+                    <span>
+
+                        🎮 Games
+
+                    </span>
+
+                    <strong id="games-played">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+
+                        🍎 Food
+
+                    </span>
+
+                    <strong id="food-eaten">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+
+                        🐍 Longest
+
+                    </span>
+
+                    <strong id="longest-snake">
+
+                        3
+
+                    </strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+
+                        ⏱ Best Time
+
+                    </span>
+
+                    <strong id="best-time">
+
+                        00:00
+
+                    </strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+
+                        🔥 Combo
+
+                    </span>
+
+                    <strong id="combo">
+
+                        x1
+
+                    </strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>
+
+                        🪙 Coins
+
+                    </span>
+
+                    <strong id="coins">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!--==========================================
+            ACTIVE POWER UPS
+        ===========================================-->
+
+        <section class="powerups">
+
+            <h2>⚡ Active Power-Ups</h2>
+
+            <div class="powerup-list">
+
+                <div class="powerup-card">
+
+                    🛡 Shield :
+                    <strong id="shield-status">
+                        OFF
+                    </strong>
+
+                </div>
+
+                <div class="powerup-card">
+
+                    ⚡ Speed :
+                    <strong id="speed-status">
+                        OFF
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!--==========================================
+            MISSIONS
+        ===========================================-->
+
+        <section class="missions">
+
+            <h2>🎯 Current Mission</h2>
+
+            <div class="mission-card">
+
+                <p id="mission-text">
+
+                    Eat 10 Foods
+
+                </p>
+
+                <p>
+
+                    Progress:
+                    <span id="mission-progress">
+
+                        0 / 10
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Reward:
+                    <span id="mission-reward">
+
+                        +20 Score
+
+                    </span>
+
+                </p>
+
+            </div>
+
+        </section>
+        <!--==========================================
+            ACHIEVEMENTS
+        ===========================================-->
+
+        <section class="achievements">
+
+            <h2>
+
+                🏆 Achievements
+
+            </h2>
+
+            <div class="achievement-list">
+
+                <div
+                    class="achievement"
+                    id="achievement-firstFood">
+
+                    🍎 First Bite
+
+                </div>
+
+                <div
+                    class="achievement"
+                    id="achievement-score10">
+
+                    🥉 Score 10
+
+                </div>
+
+                <div
+                    class="achievement"
+                    id="achievement-score25">
+
+                    🥈 Score 25
+
+                </div>
+
+                <div
+                    class="achievement"
+                    id="achievement-score50">
+
+                    🥇 Score 50
+
+                </div>
+
+                <div
+                    class="achievement"
+                    id="achievement-longSnake">
+
+                    🐍 Long Snake
+
+                </div>
+
+                <div
+                    class="achievement"
+                    id="achievement-veteran">
+
+                    🎮 Veteran Player
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!--==========================================
+        GAME OVER MODAL
+    ===========================================-->
+
+    <div
+        class="game-over-modal"
+        id="game-over-modal">
+
+        <div class="modal">
+
+            <h2 class="modal__title">
+
+                💀 Game Over
+
+            </h2>
+
+            <p class="modal__text">
+
+                Score :
+                <span id="final-score">0</span>
+
+            </p>
+
+            <p class="modal__text">
+
+                High Score :
+                <span id="final-high-score">0</span>
+
+            </p>
+
+            <p class="modal__text">
+
+                Games Played:
+                <span id="final-games-played">0</span>
+
+            </p>
+
+            <p class="modal__text">
+
+                Longest Snake:
+                <span id="final-longest-snake">3</span>
+
+            </p>
+
+            <p class="modal__text">
+
+                Best Time:
+                <span id="final-best-time">00:00</span>
+
+            </p>
+
+            <button id="play-again-btn">
+
+                ▶ Play Again
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!--==========================================
+        ACHIEVEMENT POPUP
+    ===========================================-->
+
+    <div id="achievement-popup">
+
+        🏆 Achievement Unlocked!
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
